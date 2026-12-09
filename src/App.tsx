@@ -1,3 +1,5 @@
+import SearchBar from './components/SearchBar';
+import type { Units } from './types/weather';
 /**
  * Placeholder starting point.
  *
@@ -7,14 +9,13 @@
  * you go, and record each decision in CHANGELOG.md.
  */
 export function App() {
+  const handleSearch = (city: string, units: Units) => {
+    console.log(city, units);
+  };
   return (
-    <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <>
+      <h1>Weather Dashboard</h1>
+      <SearchBar onSearch={handleSearch} />
+    </>
   );
 }
