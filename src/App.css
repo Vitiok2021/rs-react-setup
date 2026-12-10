@@ -1,0 +1,107 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background-color: #f1f5f9;
+  color: #1e293b;
+}
+
+.dashboard {
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 24px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+}
+
+.dashboard h1 {
+  margin: 0 0 20px;
+  font-size: 1.5rem;
+  text-align: center;
+  color: #0f172a;
+}
+
+.search-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.search-form input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.search-form input:focus,
+.search-form select:focus {
+  outline: 2px solid #3b82f6;
+  border-color: transparent;
+}
+
+.search-form select {
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  font-size: 0.95rem;
+}
+
+.search-form button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.search-form button:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+.search-form button:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.status-loading {
+  text-align: center;
+  color: #475569;
+  font-weight: 500;
+}
+
+.status-error {
+  padding: 12px;
+  border-radius: 8px;
+  background-color: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.weather-card {
+  padding: 20px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: #ffffff;
+}
+
+.weather-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+}
+
+.weather-card p {
+  margin: 4px 0;
+  font-size: 1.1rem;
+}
