@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useReducer, useState, useEffect } from 'react';
 import SearchBar from './components/SearchBar';
-import type { Units } from './types/weather';
+import type { Units, SavedLocation } from './types/weather';
 import WeatherCard from './components/WeatherCard';
 import { useWeather } from './hooks/useWeather';
+import { locationsReducer } from './reducers/locationsReducer';
+import SavedLocations from './components/SavedLocations';
 import './App.css';
 /**
  * Placeholder starting point.
@@ -12,21 +14,51 @@ import './App.css';
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
+function loadSavedLocations(): SavedLocation[] {
+  try {
+    const storage = localStorage.getItem('saved_locations');
+    if (!storage) return [];
+    const parsed = JSON.parse(storage);
+    if (Array.isArray(parsed)) {
+      return parsed;
+    }
+    return [];
+  } catch {
+    return [];
+  }
+}
 export function App() {
   const [searchQuery, setSearchQuery] = useState<{ city: string; units: Units } | null>(null);
 
   const { isLoading, error, weatherData } = useWeather(searchQuery);
 
+  const [savedLocations, dispatch] = useReducer(locationsReducer, [], loadSavedLocations);
+
+  useEffect(() => {
+    localStorage.setItem('saved_locations', JSON.stringify(savedLocations));
+  }, [savedLocations]);
+
   const handleSearch = (city: string, units: Units) => {
     setSearchQuery({ city, units });
   };
+
+  const handleSaveLocation = () => {
+    if (!weatherData) return;
+    dispatch({ type: 'ADD_LOCATION', payload: weatherData });
+  };
+
+  const handleRemoveLocation = (id: string) => {
+    dispatch({ type: 'REMOVE_LOCATION', payload: id });
+  };
+
   return (
     <div className="dashboard">
       <h1>Weather Dashboard</h1>
       <SearchBar onSearch={handleSearch} isLoading={isLoading} />
-      {isLoading && <p className="status-loading">Завантаження...</p>}
-      {error && <p className="status-error">Помилка {error}</p>}
-      {weatherData && <WeatherCard location={weatherData} />}
+      {isLoading && <p className="status-loading">Loading...</p>}
+      {error && <p className="status-error">Error: {error}</p>}
+      {weatherData && <WeatherCard location={weatherData} onSave={handleSaveLocation} />}
+      <SavedLocations locations={savedLocations} onRemove={handleRemoveLocation} />
     </div>
   );
 }

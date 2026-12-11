@@ -19,7 +19,12 @@ const SearchBar = ({ onSearch, isLoading = false }: SearchBarProps) => {
 
   return (
     <form className="search-form" onSubmit={handleSubmit}>
-      <input type="text" value={city} onChange={(e) => setCity(e.target.value)} />
+      <input
+        placeholder="Enter city..."
+        type="text"
+        value={city}
+        onChange={(e) => setCity(e.target.value)}
+      />
       <select value={units} onChange={(e) => setUnits(e.target.value as Units)}>
         <option value="metric">Metric</option>
         <option value="imperial">Imperial</option>

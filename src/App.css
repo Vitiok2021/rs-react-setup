@@ -105,3 +105,61 @@ body {
   margin: 4px 0;
   font-size: 1.1rem;
 }
+
+.weather-card button {
+  margin-top: 12px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #1d4ed8;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.weather-card button:hover {
+  background-color: #eff6ff;
+}
+
+.saved-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.saved-card {
+  padding: 16px;
+  border-radius: 12px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.saved-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  color: #0f172a;
+}
+
+.saved-card p {
+  margin: 4px 0;
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+.saved-card button {
+  margin-top: 10px;
+  padding: 6px 12px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background-color: #fef2f2;
+  color: #dc2626;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.saved-card button:hover {
+  background-color: #fee2e2;
+}

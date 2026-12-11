@@ -3,7 +3,7 @@
 - **Did:** Создан управляемый компонент `SearchBar` (`city` и `units` на `useState`) и подключен в `App.tsx` через колбек `onSearch`.
 - **Options considered:** Управление состоянием формы внутри `SearchBar` с передачей данных наверх через функцию-пропс.
 - **Decision & justification:** Локальное состояние формы оставлено в `SearchBar` через `useState`, а результат отправки передается в `App` через пропс `onSearch`.
-- **Concepts explained:** Однонаправленный поток данных в React, управляемые компоненты (controlled components) и передача событий через колбек-пропсы.
+- **Concepts explained:** Однонаправленный поток данных в React (Unidirectional Data Flow), управляемые компоненты (controlled components) и передача событий через колбек-пропсы.
 - **Skills used:** /explain
 - **TODO:** Написать слой запросов к Open-Meteo API (`src/api/weatherApi.ts`) и подключить загрузку погоды в `App.tsx`.
 
@@ -31,10 +31,26 @@
 - **Concepts explained:** Централизованное управление состоянием через reducer и экшены.
 - **TODO:** Создать компонент карточки погоды (`WeatherCard`) и реализовать reducer для сохраненных локаций.
 
-## 2026-12-10 — Вынесение компонента WeatherCard и стилизация
+## 2026-12-11 — Вынесение логики погоды в кастомный хук useWeather
 
-- **Did:** Создан презентационный компонент `WeatherCard` в `src/components/WeatherCard.tsx`, подключен к `App.tsx` и оформлены стили в `src/App.css`.
-- **Options considered:** Отрисовка погодных данных прямо в `App.tsx` против вынесения в отдельный компонент по принципу Container/Presentational.
-- **Decision & justification:** Вынесено в `WeatherCard`, чтобы разделить логику приложения (контейнер) и визуальное представление данных (компонент).
-- **Concepts explained:** Паттерн Container/Presentational components, передача пропсов через типизированный контракт (`WeatherCardProps`), условный рендеринг и глобальные стили в Vite.
-- **TODO:** Реализовать сохранение локаций и список сохраненных городов.
+- **Did:** Создан кастомный хук `useWeather` в `src/hooks/useWeather.ts`, куда перенесены состояния `isLoading`, `error`, `weatherData` и логика `useEffect` с сетевыми запросами. Компонент `App.tsx` разгружен и теперь вызывает хук `useWeather(searchQuery)`.
+- **Options considered:** Оставление логики сетевых запросов и `useEffect` внутри `App.tsx` против вынесения в изолированный кастомный хук по аналогии с сервисным слоем.
+- **Decision & justification:** Студент выбрал вынести логику в кастомный хук `useWeather` для соблюдения принципа Separation of Concerns и повторного использования.
+- **Concepts explained:** Кастомные хуки в React (правило префикса `use`, инкапсуляция состояний и эффектов), однонаправленный поток данных (Unidirectional Data Flow) и разделение контейнера (`App`) и бизнес-логики (хук).
+- **TODO:** Реализовать state reducer для управления списком сохраненных локаций (`src/reducers/locationsReducer.ts`) и интеграцию с `localStorage`.
+
+## 2026-12-11 — Реализация useReducer и компонента SavedLocations
+
+- **Did:** Создан чистый редюсер `locationsReducer` в `src/reducers/locationsReducer.ts` для управления списком локаций (добавление без дубликатов, удаление, обновление), презентационный компонент `SavedLocations` в `src/components/SavedLocations.tsx` и кнопка сохранения в `WeatherCard`. Всё подключено в `App.tsx` через хук `useReducer`.
+- **Options considered:** Использование простого `useState` для массива сохраненных локаций против паттерна `useReducer` (state reducer pattern) для инкапсуляции мутаций состояния.
+- **Decision & justification:** Студент выбрал `useReducer` для централизованного управления коллекцией локаций и чистых переходов состояния по действиям (actions).
+- **Concepts explained:** Паттерн State Reducer, чистые функции (`reducer`), `dispatch`, работа со списками в JSX через метод `.map()` и обязательный атрибут `key`, разделение на Container / Presentational компоненты.
+- **TODO:** Добавить сохранение и чтение списка локаций из `localStorage` через `useEffect`.
+
+## 2026-12-11 — Интеграция с localStorage (сохранение и ленивая инициализация)
+
+- **Did:** Реализована синхронизация списка сохраненных локаций с `localStorage` с помощью хука `useEffect` (сохранение при каждом изменении) и функции ленивой инициализации `loadSavedLocations` (чтение при старте через третиий аргумент `useReducer`).
+- **Options considered:** Чтение из `localStorage` при каждом рендере против ленивой инициализации состояния в `useReducer` и синхронизации через `useEffect`.
+- **Decision & justification:** Студент реализовал ленивую инициализацию для безопасного чтения кэша при монтировании и `useEffect` для сохранения состояния.
+- **Concepts explained:** Побочные эффекты (Side Effects) в React (`useEffect`), ленивая инициализация состояния в `useReducer`, сериализация данных через `JSON.stringify` / `JSON.parse` и обработка ошибок парсинга (`try/catch`).
+- **TODO:** Добавить тестирование компонентов и хуков (Vitest + RTL).
