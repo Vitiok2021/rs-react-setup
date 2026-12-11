@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import SearchBar from './components/SearchBar';
-import type { SavedLocation, Units } from './types/weather';
-import { geocodingApi, forecastApi } from './api/weatherApi';
+import type { Units } from './types/weather';
 import WeatherCard from './components/WeatherCard';
+import { useWeather } from './hooks/useWeather';
 import './App.css';
 /**
  * Placeholder starting point.
@@ -15,49 +15,7 @@ import './App.css';
 export function App() {
   const [searchQuery, setSearchQuery] = useState<{ city: string; units: Units } | null>(null);
 
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [weatherData, setWeatherData] = useState<SavedLocation | null>(null);
-
-  useEffect(() => {
-    if (searchQuery === null) return;
-
-    const getWeather = async () => {
-      try {
-        setIsLoading(true);
-        setError(null);
-
-        const location = await geocodingApi(searchQuery.city);
-        const forecast = await forecastApi(
-          location.latitude,
-          location.longitude,
-          searchQuery.units,
-        );
-        setWeatherData({
-          id: String(location.id),
-          name: location.name,
-          latitude: location.latitude,
-          longitude: location.longitude,
-          units: searchQuery.units,
-          weather: {
-            tempC: forecast.current.temperature_2m,
-            code: forecast.current.weather_code,
-            fetchedAt: Date.now(),
-          },
-          status: 'success',
-        });
-      } catch (err) {
-        if (err instanceof Error) {
-          setError(err.message);
-        } else {
-          setError('Unknown error');
-        }
-      } finally {
-        setIsLoading(false);
-      }
-    };
-    getWeather();
-  }, [searchQuery]);
+  const { isLoading, error, weatherData } = useWeather(searchQuery);
 
   const handleSearch = (city: string, units: Units) => {
     setSearchQuery({ city, units });
