@@ -54,3 +54,19 @@
 - **Decision & justification:** Студент реализовал ленивую инициализацию для безопасного чтения кэша при монтировании и `useEffect` для сохранения состояния.
 - **Concepts explained:** Побочные эффекты (Side Effects) в React (`useEffect`), ленивая инициализация состояния в `useReducer`, сериализация данных через `JSON.stringify` / `JSON.parse` и обработка ошибок парсинга (`try/catch`).
 - **TODO:** Добавить тестирование компонентов и хуков (Vitest + RTL).
+
+## 2026-12-11 — Вынесение работы с localStorage в кастомный хук useLocalStorage
+
+- **Did:** Создан типизированный кастомный хук `useLocalStorage<T>` в `src/hooks/useLocalStorage.ts` с ленивой инициализацией и синхронизацией через `useEffect`. Прямые вызовы `localStorage` и функция `loadSavedLocations` удалены из `App.tsx` и заменены на вызов нового хука.
+- **Options considered:** Прямая работа с `localStorage` внутри `App.tsx` против инкапсуляции логики сериализации, парсинга и обработки ошибок браузерного хранилища в переиспользуемый дженерик-хук.
+- **Decision & justification:** Студент вынес работу с `localStorage` в кастомный хук `useLocalStorage` для соблюдения принципа разделения ответственности (Separation of Concerns) и разгрузки компонента `App`.
+- **Concepts explained:** Дженерики (обобщенные типы `<T>`) в TypeScript, паттерн Фасад (Facade), фиксация типов кортежа с помощью `as const` и связывание кастомного хука с `useReducer`.
+- **TODO:** Реализовать классовый компонент `ErrorBoundary` для перехвата ошибок рендеринга.
+
+## 2026-12-11 — Реализация компонента-предохранителя ErrorBoundary
+
+- **Did:** Создан классовый компонент `ErrorBoundary` в `src/components/ErrorBoundary.tsx` с методами `getDerivedStateFromError` и `componentDidCatch`, кнопкой сброса состояния (`Try again`) и стилями в `App.css`. Компонент подключен оберткой вокруг `<App />` в `src/main.tsx`, а в `App.tsx` добавлена тестовая кнопка `Test Error` для проверки перехвата сбоев.
+- **Options considered:** Использование только локальных `try/catch` блоков в обработчиках событий против добавления классового `ErrorBoundary` на верхнем уровне дерева компонентов для перехвата ошибок рендера.
+- **Decision & justification:** Студент реализовал `ErrorBoundary` согласно требованиям React и обернул им корневой компонент в `main.tsx`, обеспечив безопасный запасной интерфейс (Fallback UI) при непредвиденных ошибках.
+- **Concepts explained:** Классовые компоненты в React, жизненный цикл обработки ошибок (`getDerivedStateFromError` на фазе рендера и `componentDidCatch` на фазе фиксации), паттерн Предохранитель (Circuit Breaker / Fallback UI).
+- **TODO:** Добавить обновление погоды (`Refresh`) для сохраненных локаций и написать юнит-тесты (Vitest + RTL).

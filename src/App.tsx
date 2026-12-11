@@ -5,6 +5,7 @@ import WeatherCard from './components/WeatherCard';
 import { useWeather } from './hooks/useWeather';
 import { locationsReducer } from './reducers/locationsReducer';
 import SavedLocations from './components/SavedLocations';
+import { useLocalStorage } from './hooks/useLocalStorage';
 import './App.css';
 /**
  * Placeholder starting point.
@@ -14,29 +15,24 @@ import './App.css';
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
-function loadSavedLocations(): SavedLocation[] {
-  try {
-    const storage = localStorage.getItem('saved_locations');
-    if (!storage) return [];
-    const parsed = JSON.parse(storage);
-    if (Array.isArray(parsed)) {
-      return parsed;
-    }
-    return [];
-  } catch {
-    return [];
-  }
-}
+
 export function App() {
+  const [isCrashed, setIsCrashed] = useState(false);
+
   const [searchQuery, setSearchQuery] = useState<{ city: string; units: Units } | null>(null);
 
   const { isLoading, error, weatherData } = useWeather(searchQuery);
 
-  const [savedLocations, dispatch] = useReducer(locationsReducer, [], loadSavedLocations);
+  const [persistedLocations, setPersistedLocations] = useLocalStorage<SavedLocation[]>(
+    'saved_locations',
+    [],
+  );
+
+  const [savedLocations, dispatch] = useReducer(locationsReducer, persistedLocations);
 
   useEffect(() => {
-    localStorage.setItem('saved_locations', JSON.stringify(savedLocations));
-  }, [savedLocations]);
+    setPersistedLocations(savedLocations);
+  }, [savedLocations, setPersistedLocations]);
 
   const handleSearch = (city: string, units: Units) => {
     setSearchQuery({ city, units });
@@ -51,6 +47,10 @@ export function App() {
     dispatch({ type: 'REMOVE_LOCATION', payload: id });
   };
 
+  if (isCrashed) {
+    throw new Error('Something went wrong in the Weather Dashboard');
+  }
+
   return (
     <div className="dashboard">
       <h1>Weather Dashboard</h1>
@@ -59,6 +59,9 @@ export function App() {
       {error && <p className="status-error">Error: {error}</p>}
       {weatherData && <WeatherCard location={weatherData} onSave={handleSaveLocation} />}
       <SavedLocations locations={savedLocations} onRemove={handleRemoveLocation} />
+      <button className="test-error-btn" type="button" onClick={() => setIsCrashed(true)}>
+        Test Error
+      </button>
     </div>
   );
 }
