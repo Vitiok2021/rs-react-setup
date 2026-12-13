@@ -43,6 +43,10 @@ export function App() {
     dispatch({ type: 'ADD_LOCATION', payload: weatherData });
   };
 
+  const handleUpdateLocation = (updatedLocation: SavedLocation) => {
+    dispatch({ type: 'UPDATE_LOCATION', payload: updatedLocation });
+  };
+
   const handleRemoveLocation = (id: string) => {
     dispatch({ type: 'REMOVE_LOCATION', payload: id });
   };
@@ -58,7 +62,11 @@ export function App() {
       {isLoading && <p className="status-loading">Loading...</p>}
       {error && <p className="status-error">Error: {error}</p>}
       {weatherData && <WeatherCard location={weatherData} onSave={handleSaveLocation} />}
-      <SavedLocations locations={savedLocations} onRemove={handleRemoveLocation} />
+      <SavedLocations
+        locations={savedLocations}
+        onRemove={handleRemoveLocation}
+        onUpdate={handleUpdateLocation}
+      />
       <button className="test-error-btn" type="button" onClick={() => setIsCrashed(true)}>
         Test Error
       </button>

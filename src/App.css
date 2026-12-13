@@ -129,7 +129,12 @@ body {
   flex-direction: column;
   gap: 12px;
 }
-
+.saved-list__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
 .saved-card {
   padding: 16px;
   border-radius: 12px;
@@ -149,8 +154,8 @@ body {
   color: #475569;
 }
 
-.saved-card button {
-  margin-top: 10px;
+.saved-list__remove,
+.saved-list__refresh {
   padding: 6px 12px;
   border: 1px solid #fecaca;
   border-radius: 8px;
@@ -158,12 +163,20 @@ body {
   color: #dc2626;
   font-weight: 500;
   cursor: pointer;
+  transition: background-color 0.3s ease;
 }
+.saved-list__refresh {
+  border: 1px solid #586ccc91;
 
-.saved-card button:hover {
+  background-color: #9dbcff62;
+  color: #303fc5;
+}
+.saved-list__remove:hover {
   background-color: #fee2e2;
 }
-
+.saved-list__refresh:hover {
+  background-color: #a1cfeecc;
+}
 .test-error-btn {
   margin-top: 14px;
   border-radius: 8px;
