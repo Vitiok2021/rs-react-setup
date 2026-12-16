@@ -1,0 +1,238 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background-color: #f1f5f9;
+  color: #1e293b;
+}
+
+.dashboard {
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 24px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+}
+
+.dashboard h1 {
+  margin: 0 0 20px;
+  font-size: 1.5rem;
+  text-align: center;
+  color: #0f172a;
+}
+
+.search-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.search-form input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.search-form input:focus,
+.search-form select:focus {
+  outline: 2px solid #3b82f6;
+  border-color: transparent;
+}
+
+.search-form select {
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  font-size: 0.95rem;
+}
+
+.search-form button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.search-form button:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+.search-form button:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.status-loading {
+  text-align: center;
+  color: #475569;
+  font-weight: 500;
+}
+
+.status-error {
+  padding: 12px;
+  border-radius: 8px;
+  background-color: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.weather-card {
+  padding: 20px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: #ffffff;
+}
+
+.weather-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+}
+
+.weather-card p {
+  margin: 4px 0;
+  font-size: 1.1rem;
+}
+
+.weather-card button {
+  margin-top: 12px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #1d4ed8;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.weather-card button:hover {
+  background-color: #eff6ff;
+}
+
+.saved-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.saved-list__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+.saved-card {
+  padding: 16px;
+  border-radius: 12px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.saved-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  color: #0f172a;
+}
+
+.saved-card p {
+  margin: 4px 0;
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+.saved-list__remove,
+.saved-list__refresh {
+  padding: 6px 12px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background-color: #fef2f2;
+  color: #dc2626;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.saved-list__refresh {
+  border: 1px solid #586ccc91;
+
+  background-color: #9dbcff62;
+  color: #303fc5;
+}
+.saved-list__remove:hover {
+  background-color: #fee2e2;
+}
+.saved-list__refresh:hover {
+  background-color: #a1cfeecc;
+}
+.test-error-btn {
+  margin-top: 14px;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  background-color: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.test-error-btn:hover {
+  background-color: #fde68a;
+}
+
+.test-error-btn {
+  margin-top: 16px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid #fde68a;
+  background-color: #fef3c7;
+  color: #b45309;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.test-error-btn:hover {
+  background-color: #fde68a;
+}
+
+.error-fallback {
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid #fecaca;
+  background-color: #fef2f2;
+  color: #991b1b;
+  text-align: center;
+}
+
+.retry-btn {
+  margin-top: 12px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  background-color: #dc2626;
+  color: #ffffff;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.retry-btn:hover {
+  background-color: #b91c1c;
+}
