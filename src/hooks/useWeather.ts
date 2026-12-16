@@ -10,16 +10,19 @@ export function useWeather(searchQuery: { city: string; units: Units } | null) {
   useEffect(() => {
     if (searchQuery === null) return;
 
+    const controller = new AbortController();
+
     const getWeather = async () => {
       try {
         setIsLoading(true);
         setError(null);
 
-        const location = await geocodingApi(searchQuery.city);
+        const location = await geocodingApi(searchQuery.city, controller.signal);
         const forecast = await forecastApi(
           location.latitude,
           location.longitude,
           searchQuery.units,
+          controller.signal,
         );
         setWeatherData({
           id: String(location.id),
@@ -35,16 +38,20 @@ export function useWeather(searchQuery: { city: string; units: Units } | null) {
           status: 'success',
         });
       } catch (err) {
+        if (err instanceof Error && err.name === 'AbortError') return;
         if (err instanceof Error) {
           setError(err.message);
         } else {
           setError('Unknown error');
         }
       } finally {
-        setIsLoading(false);
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
       }
     };
     getWeather();
+    return () => controller.abort();
   }, [searchQuery]);
 
   return { isLoading, error, weatherData };

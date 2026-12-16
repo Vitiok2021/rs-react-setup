@@ -10,38 +10,48 @@ interface SavedLocationItemProps {
 }
 
 const SavedLocationItem = ({ location, onRemove, onUpdate }: SavedLocationItemProps) => {
-  const condition = getWeatherCondition(location.weather?.code);
+  const { id, name, latitude, longitude, units, weather, status } = location;
+  const condition = getWeatherCondition(weather?.code);
 
   useEffect(() => {
-    if (location.status !== 'loading') return;
-    let isCancelled = false;
+    if (status !== 'loading') return;
+    const controller = new AbortController();
     const fetchUpdatedWeather = async () => {
       try {
-        const data = await forecastApi(location.latitude, location.longitude, location.units);
-        if (!isCancelled) {
-          onUpdate({
-            ...location,
-            status: 'success',
-            error: undefined,
-            weather: {
-              tempC: data.current.temperature_2m,
-              code: data.current.weather_code,
-              fetchedAt: Date.now(),
-            },
-          });
-        }
+        const data = await forecastApi(latitude, longitude, units, controller.signal);
+
+        onUpdate({
+          status: 'success',
+          id: id,
+          name: name,
+          latitude: latitude,
+          longitude: longitude,
+          units: units,
+          error: undefined,
+          weather: {
+            tempC: data.current.temperature_2m,
+            code: data.current.weather_code,
+            fetchedAt: Date.now(),
+          },
+        });
       } catch (err) {
-        if (!isCancelled) {
-          const errorMessage = err instanceof Error ? err.message : 'Failed to refresh';
-          onUpdate({ ...location, status: 'error', error: errorMessage });
-        }
+        if (err instanceof Error && err.name === 'AbortError') return;
+        const errorMessage = err instanceof Error ? err.message : 'Failed to refresh';
+        onUpdate({
+          id,
+          name,
+          latitude,
+          longitude,
+          units,
+          weather,
+          status: 'error',
+          error: errorMessage,
+        });
       }
     };
     fetchUpdatedWeather();
-    return () => {
-      isCancelled = true;
-    };
-  }, [location, onUpdate]);
+    return () => controller.abort();
+  }, [status, id, name, latitude, longitude, units, weather, onUpdate]);
 
   return (
     <li className="saved-card">

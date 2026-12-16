@@ -1,4 +1,4 @@
-import { useReducer, useState, useEffect } from 'react';
+import { useReducer, useState, useEffect, useCallback } from 'react';
 import SearchBar from './components/SearchBar';
 import type { Units, SavedLocation } from './types/weather';
 import WeatherCard from './components/WeatherCard';
@@ -43,9 +43,9 @@ export function App() {
     dispatch({ type: 'ADD_LOCATION', payload: weatherData });
   };
 
-  const handleUpdateLocation = (updatedLocation: SavedLocation) => {
+  const handleUpdateLocation = useCallback((updatedLocation: SavedLocation) => {
     dispatch({ type: 'UPDATE_LOCATION', payload: updatedLocation });
-  };
+  }, []);
 
   const handleRemoveLocation = (id: string) => {
     dispatch({ type: 'REMOVE_LOCATION', payload: id });

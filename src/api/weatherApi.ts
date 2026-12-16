@@ -1,8 +1,12 @@
 import type { GeocodingResult, Units, GeocodingResponse, ForecastResponse } from '../types/weather';
 
-export const geocodingApi = async (city: string): Promise<GeocodingResult> => {
+export const geocodingApi = async (
+  city: string,
+  signal?: AbortSignal,
+): Promise<GeocodingResult> => {
   const response = await fetch(
     `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`,
+    { signal },
   );
   if (!response.ok) {
     throw new Error('Збій сервера');
@@ -18,9 +22,11 @@ export const forecastApi = async (
   latitude: number,
   longitude: number,
   units: Units,
+  signal?: AbortSignal,
 ): Promise<ForecastResponse> => {
   const response = await fetch(
     `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code&temperature_unit=${units === 'imperial' ? 'fahrenheit' : 'celsius'}`,
+    { signal },
   );
   if (!response.ok) {
     throw new Error('Збій сервера');
