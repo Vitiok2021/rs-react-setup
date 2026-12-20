@@ -11,6 +11,6 @@ describe('App', () => {
         <App />
       </MemoryRouter>,
     );
-    expect(screen.getByRole('heading', { name: /каталог персонажей/iu })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /character catalog/iu })).toBeInTheDocument();
   });
 });

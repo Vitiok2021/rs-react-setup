@@ -6,10 +6,10 @@ export function Layout() {
       <header className="header">
         <nav className="header__nav">
           <NavLink to="/?page=1" className="header__link">
-            Каталог
+            Catalog
           </NavLink>
           <NavLink to="/about" className="header__link">
-            Об авторе
+            About the Author
           </NavLink>
         </nav>
       </header>

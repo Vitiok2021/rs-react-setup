@@ -1,20 +1,20 @@
 export function AboutPage() {
   return (
     <section className="about">
-      <h1 className="about__title">Об авторе</h1>
+      <h1 className="about__title">About the Author</h1>
       <p className="about__text">
-        Привет! Меня зовут Виктор, я изучаю фронтенд-разработку в RS School. Уже немного разобрался
-        с JavaScript и TypeScript, пробовал работать с Angular и написанием тестов, а сейчас активно
-        осваиваю React.
+        Hi! My name is Viktor, and I am studying frontend development at RS School. I have already
+        gained some experience with JavaScript and TypeScript, tried working with Angular and
+        writing tests, and am now actively learning React.
       </p>
       <p className="about__text">
-        Этот каталог персонажей — моё учебное SPA-приложение на React, TypeScript и React Router.
-        Главная цель проекта — разобраться с клиентской маршрутизацией, вложенными макетами и
-        хранением состояния поиска, пагинации и выбранной карточки в URL.
+        This character catalog is my learning SPA built with React, TypeScript, and React Router.
+        The main goal of the project is to master client-side routing, nested layouts, and storing
+        search, pagination, and selected item state in the URL.
       </p>
       <p className="about__text">
         <a href="https://rs.school/courses/reactjs" target="_blank" rel="noopener noreferrer">
-          Курс RS School React
+          RS School React Course
         </a>
       </p>
     </section>

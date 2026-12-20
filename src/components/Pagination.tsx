@@ -8,11 +8,11 @@ export function Pagination({ page, totalPages, onPageChange }: PaginationProps) 
   return (
     <nav>
       <button type="button" disabled={page <= 1} onClick={() => onPageChange(page - 1)}>
-        Предыдущая страница
+        Previous
       </button>
       {page}
       <button type="button" disabled={page >= totalPages} onClick={() => onPageChange(page + 1)}>
-        Следующая страница
+        Next
       </button>
     </nav>
   );
