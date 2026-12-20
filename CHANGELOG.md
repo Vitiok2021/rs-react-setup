@@ -47,3 +47,19 @@
 - **Decision & justification:** Вынести сетевую логику, формирование query-параметров через `URLSearchParams` и обработку 404 в один файл, чтобы компонент отвечал только за интерфейс.
 - **Concepts explained:** `URLSearchParams` (mutable в отличие от `HttpParams` в Angular), ручная проверка `response.ok` у `fetch`, `throw` вместо `return` для `Error`.
 - **TODO:** Подключить чтение параметра `page` из URL в `CatalogPage.tsx`, а затем вызвать `fetchCharacters` и вывести список персонажей.
+
+## 2026-12-20 — Пагинация из URL и хук useCharacters
+
+- **Did:** Реализованы компонент `Pagination`, хук `useCharacters` (запрос списка с отменой через `AbortController`) и чтение/нормализация `?page=1` в `CatalogPage` с заменой записи истории (`replace: true`). Базовые E2E-проверки в CI (`e2e`) проходят.
+- **Options considered:** Локальный state страницы против query-параметра `?page=`; хранение флага `isLoading` в отдельном `useState` против вычисляемого состояния через сравнение ключа загруженных данных.
+- **Decision & justification:** URL выступает единственным источником правды (требование задания для шаринга ссылок и истории браузера), а `isLoading` вычисляется из сравнения ключей для избежания лишних состояний.
+- **Concepts explained:** Отмена устаревших запросов через `AbortController` при переключении страниц, нормализация некорректного `?page=` без засорения истории браузера.
+- **TODO:** Добавить поиск в URL (`Feature 5`).
+
+## 2026-12-20 — Поиск в URL и декомпозиция useCatalogParams
+
+- **Did:** В `useCharacters` добавлен параметр `search`, составной строковый ключ `requestKey` (связка `page` и `search`) и английский текст резервной ошибки `Failed to load characters`. Вся работа с query-параметрами (`page`, `search`, `setPage`, `setSearch`) вынесена в `src/hooks/useCatalogParams.ts`. Создан `src/components/SearchForm.tsx` и подключен в `CatalogPage.tsx` с пропсом `key={search}`.
+- **Options considered:** Хранить логику URL и формы прямо в `CatalogPage` против выноса в отдельный хук `useCatalogParams`; синхронизировать поле поиска с URL через `useEffect` против сброса компонента через `key={search}`.
+- **Decision & justification:** Вынесен `useCatalogParams`, потому что `CatalogPage` уже уперся в лимит 50 строк линтера; сброс формы через `key={search}` выбран как более короткий вариант без лишнего эффекта.
+- **Concepts explained:** Составной ключ запроса (чтобы загрузка отображалась и при смене поиска на первой странице), Temporal Dead Zone для `const`, сравнение примитивов по значению в зависимостях `useEffect`, сохранение других query-параметров через копию `URLSearchParams` и удаление пустого `search`.
+- **TODO:** Исправить `initialValue` в `CatalogPage.tsx`, прогнать `pnpm format:fix && pnpm lint`, проверить поиск в браузере и перейти к `Feature 4` (панель деталей `/character/:id` через `Outlet`).
