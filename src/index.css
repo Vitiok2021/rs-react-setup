@@ -1,0 +1,291 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  line-height: 1.5;
+  color: #1f2937;
+  background-color: #f3f4f6;
+}
+
+.layout {
+  min-height: 100vh;
+}
+
+.header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 16px 24px;
+}
+
+.header__nav {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  gap: 20px;
+}
+
+.header__link {
+  text-decoration: none;
+  color: #4b5563;
+  font-weight: 500;
+}
+
+.header__link:hover {
+  color: #111827;
+}
+
+.header__link.active {
+  color: #2563eb;
+  border-bottom: 2px solid #2563eb;
+  padding-bottom: 2px;
+}
+
+.main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.about,
+.not-found {
+  max-width: 680px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+}
+.not-found {
+  margin-top: 30px;
+}
+.about__title,
+.not-found__title {
+  margin-bottom: 12px;
+  font-size: 28px;
+}
+
+.about__text,
+.not-found__text {
+  margin-bottom: 12px;
+  color: #374151;
+}
+
+.about__text a,
+.not-found__link {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.about__text a:hover,
+.not-found__link:hover {
+  text-decoration: underline;
+}
+.catalog-page__title {
+  margin-bottom: 16px;
+  font-size: 28px;
+}
+
+.catalog-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 24px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+.catalog-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.character-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.character-card:hover {
+  border-color: #2563eb;
+}
+
+.character-card__link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.character-card__image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+.character-card__body {
+  padding: 12px;
+}
+
+.character-card__name {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #111827;
+}
+
+.character-card__meta {
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.details-panel {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 20px;
+  position: sticky;
+  top: 24px;
+}
+
+.details-panel__close {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.details-panel__close:hover {
+  text-decoration: underline;
+}
+
+.details-panel__image {
+  width: 100%;
+  border-radius: 6px;
+  margin: 12px 0;
+  display: block;
+}
+
+.details-panel__title {
+  font-size: 22px;
+  color: #111827;
+}
+
+.details-panel__meta {
+  font-size: 14px;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+@media (max-width: 768px) {
+  .catalog-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .details-panel {
+    position: static;
+  }
+}
+
+/* Стилі для пошуку і пагінації + вирівнювання */
+.catalog-page form {
+  display: flex;
+  gap: 8px;
+  max-width: 420px;
+  margin-bottom: 16px;
+}
+
+.catalog-page input[type='search'] {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #ffffff;
+}
+
+.catalog-page input[type='search']:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.catalog-page button {
+  padding: 8px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #111827;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.catalog-page button:hover:not(:disabled) {
+  background-color: #f9fafb;
+  border-color: #9ca3af;
+}
+
+.catalog-page button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.catalog-page form button[type='submit'] {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.catalog-page form button[type='submit']:hover {
+  background-color: #1d4ed8;
+}
+
+.catalog-layout nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.catalog-layout {
+  margin-top: 0;
+}
+
+.catalog-list {
+  margin-top: 0;
+}
+
+/* Пагінація над секціями */
+.catalog-page > nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* Картинка на всю ширину картки без білої смуги справа */
+.catalog-list img,
+.character-card__image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
