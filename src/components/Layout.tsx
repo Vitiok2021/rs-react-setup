@@ -5,7 +5,7 @@ export function Layout() {
     <div className="layout">
       <header className="header">
         <nav className="header__nav">
-          <NavLink to="/?page=1" className="header__link">
+          <NavLink to="/?page=1" className="header__link" end>
             Catalog
           </NavLink>
           <NavLink to="/about" className="header__link">

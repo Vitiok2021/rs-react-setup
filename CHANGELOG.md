@@ -63,3 +63,11 @@
 - **Decision & justification:** Вынесен `useCatalogParams`, потому что `CatalogPage` уже уперся в лимит 50 строк линтера; сброс формы через `key={search}` выбран как более короткий вариант без лишнего эффекта.
 - **Concepts explained:** Составной ключ запроса (чтобы загрузка отображалась и при смене поиска на первой странице), Temporal Dead Zone для `const`, сравнение примитивов по значению в зависимостях `useEffect`, сохранение других query-параметров через копию `URLSearchParams` и удаление пустого `search`.
 - **TODO:** Исправить `initialValue` в `CatalogPage.tsx`, прогнать `pnpm format:fix && pnpm lint`, проверить поиск в браузере и перейти к `Feature 4` (панель деталей `/character/:id` через `Outlet`).
+
+## 2026-12-20 — Панель деталей персонажа и вложенный маршрут (Outlet)
+
+- **Did:** Реализованы `fetchCharacterById` в `src/api/charactersApi.ts`, хук `useCharacterDetails` (с отменой запросов через `AbortController` и сбросом `character` при ошибке), страница `src/pages/CharacterDetailsPage.tsx`, вложенный маршрут `character/:id` под безпутевым маршрутом `CatalogPage` в `src/App.tsx`, ссылки на персонажей и `Outlet` в `src/pages/CatalogPage.tsx`.
+- **Options considered:** Отдельная страница деталей вместо каталога против вложенного маршрута через `Outlet`; `if/else` в разметке против тернарного оператора; прямое переиспользование `search` из `useLocation` в `CatalogPage` против обращения через `location.search`.
+- **Decision & justification:** Выбран безпутевый маршрут-обертка над `CatalogPage` с `index` (`element={null}`) и дочерним `character/:id`, чтобы список и карточка деталей жили одновременно; в `CatalogPage` использовано `location.search`, чтобы избежать конфликта имен с `search` из `useCatalogParams`.
+- **Concepts explained:** Отличие `index`-маршрута (конечного листа) от маршрута-обертки с `Outlet`, работа `useParams` и `useLocation` (сравнение с `ActivatedRoute` в Angular), выражения вместо инструкций `if/else` в JSX и фрагменты для возврата нескольких тегов из ветки тернарного оператора.
+- **TODO:** Прогнать `pnpm format:fix && pnpm lint`, проверить сценарии деталей в браузере, добавить минимальные стили боковой панели (master-detail layout) и зафиксировать изменения коммитом; тестирование перенести на следующий этап.

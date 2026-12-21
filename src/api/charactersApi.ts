@@ -59,3 +59,17 @@ export async function fetchCharacters(
   const data: CharacterResponse = await response.json();
   return data;
 }
+
+export async function fetchCharacterById(id: string, signal?: AbortSignal): Promise<Character> {
+  const response = await fetch(API_BASE_URL + '/' + id, { signal });
+
+  if (response.status === 404) {
+    throw new Error('Character not found');
+  }
+  if (!response.ok) {
+    throw new Error('Failed to load character');
+  }
+
+  const data: Character = await response.json();
+  return data;
+}

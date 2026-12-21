@@ -11,12 +11,16 @@ import { Layout } from './components/Layout';
 import { CatalogPage } from './pages/CatalogPage';
 import { AboutPage } from './pages/AboutPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { CharacterDetailsPage } from './pages/CharacterDetailsPage';
 
 export function App() {
   return (
     <Routes>
       <Route path="/" element={<Layout />}>
-        <Route index element={<CatalogPage />} />
+        <Route element={<CatalogPage />}>
+          <Route index element={null} />
+          <Route path="character/:id" element={<CharacterDetailsPage />} />
+        </Route>
         <Route path="about" element={<AboutPage />} />
       </Route>
       <Route path="*" element={<NotFoundPage />} />
