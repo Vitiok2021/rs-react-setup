@@ -71,3 +71,19 @@
 - **Decision & justification:** Выбран безпутевый маршрут-обертка над `CatalogPage` с `index` (`element={null}`) и дочерним `character/:id`, чтобы список и карточка деталей жили одновременно; в `CatalogPage` использовано `location.search`, чтобы избежать конфликта имен с `search` из `useCatalogParams`.
 - **Concepts explained:** Отличие `index`-маршрута (конечного листа) от маршрута-обертки с `Outlet`, работа `useParams` и `useLocation` (сравнение с `ActivatedRoute` в Angular), выражения вместо инструкций `if/else` в JSX и фрагменты для возврата нескольких тегов из ветки тернарного оператора.
 - **TODO:** Прогнать `pnpm format:fix && pnpm lint`, проверить сценарии деталей в браузере, добавить минимальные стили боковой панели (master-detail layout) и зафиксировать изменения коммитом; тестирование перенести на следующий этап.
+
+## 2026-12-21 — Карточки каталога, master-detail макет и фикс NavLink
+
+- **Did:** В `CatalogPage.tsx` добавлены изображение, статус и вид персонажа в карточки списка, пагинация вынесена над сеткой (`catalog-layout`), удален лишний фрагмент (`oxlint`), в `Layout.tsx` на `NavLink` каталога добавлен проп `end`, чтобы на `/about` не подсвечивались оба пункта меню. В `src/index.css` добавлены стили для сетки master-detail, карточек, панели деталей, формы поиска и пагинации.
+- **Options considered:** Самостоятельная верстка против генерации CSS через AI при жестком лимите времени перед дедлайном; оставлять `NavLink` без `end` против точного совпадения пути.
+- **Decision & justification:** Стили (`src/index.css`) сгенерированы с помощью AI по явному запросу пользователя, чтобы успеть закрыть обязательные требования и тестирование до дедлайна. Проп `end` добавлен для корректной подсветки активной ссылки меню.
+- **Concepts explained:** Как `NavLink` сравнивает только `pathname` без query-параметров (аналогия с `routerLinkActiveOptions: { exact: true }` в Angular), почему `rickandmortyapi.com` возвращает `429 Too Many Requests` (в консоли браузера выглядит как CORS / `Failed to fetch`) и как это влияет на стабильность тестов.
+- **TODO:** Покрыть проект юнит-тестами (Vitest + RTL) и E2E-тестами (Playwright).
+
+## 2026-12-21 — Юнит-тесты (Vitest + RTL) и E2E-стратегия (Playwright)
+
+- **Did:** Добавлены юнит-тесты в `src/api/charactersApi.test.ts` (7 тестов) и расширен `src/App.test.tsx` (8 тестов с `MemoryRouter` и `initialEntries`), а также заменен смоук-тест в `e2e/example.spec.ts` на 4 сценария (пагинация + `Back`, поиск со сбросом на `page=1`, открытие/закрытие деталей с сохранением query-параметров, страница 404). Достигнуто покрытие Vitest (v8): Statements `96.07%`, Branches `82.6%`, Functions `100%`, Lines `98%` (пороги: `80%` для statements/lines и `50%` для branches/functions).
+- **Options considered:** (1) Запросы к реальному Rick & Morty API против мокирования (`vi.spyOn(globalThis, 'fetch')` в Vitest и `page.route` в Playwright); (2) inline-сценарии против Page Object для E2E.
+- **Decision & justification:** Выбрано мокирование сети (включая SVG data-URI заглушку для аватаров в E2E), поскольку живой API возвращает `429 Too Many Requests` и вызывает нестабильные (flaky) тесты. Для 4 базовых E2E-сценариев выбраны inline-сценарии без лишней абстракции Page Object.
+- **AI usage (прозрачность):** Из-за нехватки времени до дедлайна код тестовых файлов (`src/api/charactersApi.test.ts`, `src/App.test.tsx`, `e2e/example.spec.ts`), как и CSS-стили, был сгенерирован с помощью AI-ассистента по утвержденным требованиям и стратегиям без передачи чувствительных данных. Подробный разбор сгенерированных тестов запланирован перед сессией код-ревью с ментором.
+- **TODO:** Прогнать `pnpm build && pnpm exec playwright test` и `pnpm format:fix && pnpm lint`, выполнить финальный коммит и пуш, проверить деплой (прямое открытие и обновление страниц `/character/2?page=2` и `/about`), а перед встречей с ментором разобрать структуру сгенерированных тестов.
