@@ -78,3 +78,56 @@ body {
 .catalog__button:hover {
   background-color: #1d4ed8;
 }
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  background-color: var(--card-bg);
+  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header__nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.header__nav a.active {
+  color: #2563eb;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+[data-theme='dark'] .header__nav a.active {
+  color: #60a5fa;
+}
+
+.header__cart-summary {
+  font-weight: 500;
+}
+
+.header__button {
+  padding: 6px 12px;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 6px;
+  background-color: var(--bg);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.header__button:hover {
+  border-color: #2563eb;
+}

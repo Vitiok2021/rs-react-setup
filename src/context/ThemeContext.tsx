@@ -19,7 +19,7 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   }
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.dataset.theme = theme;
   }, [theme]);
 
   return <ThemeContext value={{ theme, toggleTheme }}>{children}</ThemeContext>;
