@@ -1,0 +1,21 @@
+:root {
+  --bg: #f4f6f8;
+  --text: #1f2937;
+  --card-bg: #ffffff;
+}
+
+[data-theme='dark'] {
+  --bg: #111827;
+  --text: #f3f4f6;
+  --card-bg: #1f2937;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
