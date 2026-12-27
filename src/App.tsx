@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router';
 import { Layout } from './components/Layout.tsx';
 import { CatalogPage } from './pages/CatalogPage.tsx';
+import { CartPage } from './pages/CartPage.tsx';
 
 /**
  * Placeholder starting point.
@@ -15,7 +16,7 @@ export function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<CatalogPage />} />
-        <Route path="cart" element={<h1>Cart</h1>} />
+        <Route path="cart" element={<CartPage />} />
       </Route>
     </Routes>
   );
