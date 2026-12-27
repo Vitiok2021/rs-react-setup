@@ -28,9 +28,8 @@ export const useCartStore = create<CartState>()(
               items: state.items.map((item) => {
                 if (item.product.id === product.id) {
                   return { ...item, quantity: item.quantity + 1 };
-                } else {
-                  return item;
                 }
+                return item;
               }),
             };
           });
@@ -51,9 +50,8 @@ export const useCartStore = create<CartState>()(
               items: state.items.map((item) => {
                 if (item.product.id === productId) {
                   return { ...item, quantity };
-                } else {
-                  return item;
                 }
+                return item;
               }),
             };
           });
