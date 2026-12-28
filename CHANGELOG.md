@@ -128,3 +128,21 @@
 
 - Написать юнит-тесты (Vitest + RTL) с покрытием V8 и E2E-тесты (Playwright).
 - Настроить деплой на GitHub Pages (`base`, `basename`, `404.html`) и открыть PR.
+
+## 2026-12-28 — Session 8: Декомпозиция CartItem и фиксация smoke-теста
+
+### Выполнено
+
+- Создан презентационный компонент `src/components/CartItem.tsx` с интерфейсом `CartItemProps` (`item`, `onUpdate`, `onRemove`) и алиасом типа `CartItem as CartItemData` (паттерн Container / Presentational, SRP).
+- Обновлён `src/pages/CartPage.tsx`: разметка позиции вынесена в `<CartItem key={item.product.id} ... />`, чтобы уложиться в лимит `oxlint` (`max-lines-per-function`: ≤ 50 строк).
+- Актуализирован стартовый тест `src/App.test.tsx`: добавлены обёртки `MemoryRouter` и `ThemeProvider`, замокан `fetchProducts` через `vi.mock`, проверка переведена на асинхронный `findByRole` для заголовка `Catalog`.
+
+### Решения
+
+1. **Вынос `CartItem` вместо `ProductCard` или отдельных кнопок:** `CatalogPage` уже укладывается в лимит правил, а вынос одних кнопок нарушил бы связность строки корзины. `CartItem` формирует естественную границу ответственности (и в будущем удобную точку для `React.memo`).
+2. **`key` остаётся в родителе (`CartPage`):** React сопоставляет элементы списка на уровне `map` в родительском компоненте во время Reconciliation.
+
+### Дальше
+
+- Написать юнит-тесты (Vitest + RTL) с покрытием V8 и E2E-тесты (Playwright).
+- Настроить деплой на GitHub Pages (`base`, `basename`, `404.html`) и открыть PR.
