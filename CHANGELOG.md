@@ -146,3 +146,29 @@
 
 - Написать юнит-тесты (Vitest + RTL) с покрытием V8 и E2E-тесты (Playwright).
 - Настроить деплой на GitHub Pages (`base`, `basename`, `404.html`) и открыть PR.
+
+## 2026-12-28 — Session 9: Интеграционные тесты (Vitest + RTL) и E2E-тесты (Playwright)
+
+### Выполнено
+
+- Расширен `src/App.test.tsx` (3 теста, изоляция состояния в `beforeEach` через `localStorage.clear()` и `useCartStore.getState().clearCart()`):
+  - проверка стартового заголовка `Catalog`;
+  - сквозной сценарий: двойное добавление товара (`20.00`), переключение темы `dark`/`light` (`data-theme`), переход на `/cart`, увеличение/уменьшение количества (`Total Price: $30.00` / `$20.00`) и удаление товара (`cart is empty`);
+  - проверка ошибки загрузки (`Network error`) через `vi.mocked(fetchProducts).mockRejectedValueOnce`.
+- Вынесен хелпер `renderApp` и добавлен флаг `u` в регулярные выражения в `src/App.test.tsx` (устранены предупреждения `oxlint`: `max-lines-per-function` и `require-unicode-regexp`).
+- Обновлён `e2e/example.spec.ts`:
+  - в smoke-тесте селектор заголовка заменён на `/Catalog/iu`;
+  - добавлен сценарий `cart persistence and theme toggle journey` с перехватом `**/products` через `page.route` (добавление, переключение темы, изменение количества, проверка сохранения корзины после `page.reload()` и удаление товара);
+  - для `Total Price: ...` добавлен `{ exact: true }`, чтобы избежать конфликта strict mode со сводкой в шапке.
+- Проверены покрытие (`pnpm coverage`: Stmts `94.38%`, Branch `77.27%`, Funcs `97.77%`, Lines `94.2%` — выше порогов CI 80% / 50%) и финальный прогон `pnpm format:fix && pnpm exec oxlint && pnpm e2e` (`oxlint`: 0 ошибок и 0 предупреждений, Playwright: 2 passed).
+
+### Решения
+
+1. **Black-box подход в тестах:** проверки строятся на видимом тексте, доступных ролях (`heading`, `button`, `link`), `aria-label` и атрибуте `data-theme`, без обращения к внутреннему состоянию сторов и контекста. Тест с ошибкой API поставлен последним, чтобы состояние `error` в `useProductsStore` не влияло на предыдущие тесты.
+2. **Network Stubbing в E2E (`page.route`):** вместо реального FakeStore API используется перехват запроса на уровне браузера — тесты быстрые, стабильные и не зависят от доступности внешней сети.
+3. **Точное совпадение в Playwright (`{ exact: true }`):** `getByText` в Playwright ищет подстроку по умолчанию, поэтому точный матч отделяет итог в корзине от сводки в шапке.
+4. **Достаточное покрытие без погони за 100%:** общие пороги CI перекрыты с запасом; редкие защитные ветки (`ThemeContext` fail-fast, не-`Error` в `useProductsStore`, крайние ветки `useCartStore`) оставлены вне этого шага.
+
+### Дальше
+
+- Настроить деплой на GitHub Pages (`base`, `basename`, перенаправление через `404.html`), проверить CI и открыть PR в `state-management`.
