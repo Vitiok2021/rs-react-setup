@@ -8,7 +8,19 @@ import { fetchProducts } from './api/productsApi.ts';
 
 // Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
 // Replace / expand with real behavior tests as you build the app (see docs/TASK.md, Feature 8).
-
+vi.mock('./api/productsApi.ts', () => ({
+  fetchProducts: vi.fn().mockResolvedValue([
+    {
+      id: 1,
+      title: 'abc',
+      price: 10,
+      image: 'asfas/',
+      description: 'descr',
+      category: 'asd',
+      rating: { rate: 10, count: 2 },
+    },
+  ]),
+}));
 const renderApp = () =>
   render(
     <MemoryRouter>
