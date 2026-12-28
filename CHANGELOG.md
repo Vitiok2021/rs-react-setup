@@ -172,3 +172,22 @@
 ### Дальше
 
 - Настроить деплой на GitHub Pages (`base`, `basename`, перенаправление через `404.html`), проверить CI и открыть PR в `state-management`.
+
+## 2026-12-28 — Session 10: Деплой на GitHub Pages
+
+### Выполнено
+
+- В `src/main.tsx` для `BrowserRouter` добавлен `basename={import.meta.env.BASE_URL}`.
+- Выполнена сборка `MSYS_NO_PATHCONV=1 pnpm exec vite build --base=/rs-react-setup/` и скопирован `dist/index.html` в `dist/404.html` для корректной работы History API при перезагрузке маршрутов.
+- Папка `dist` опубликована в ветку `gh-pages` через `pnpm dlx gh-pages -d dist`.
+- Проверена работа приложения по адресу `https://vitiok2021.github.io/rs-react-setup/`.
+
+### Решения
+
+1. **`--base` только при сборке деплоя (не в `vite.config.ts`):** локальный запуск и E2E-тесты Playwright продолжают работать на корневом пути `/` без поломок.
+2. **Публикация в существующую ветку `gh-pages`:** в настройках репозитория уже включён режим `Deploy from a branch` (`gh-pages`), поэтому новые workflow-файлы не создавались.
+3. **`dist/404.html`:** копия `index.html` позволяет GitHub Pages отдавать SPA-оболочку при обновлении `/cart` вместо ошибки 404.
+
+### Дальше
+
+- Открыть PR из `state-management_Vitiok2021` в `state-management` с живой ссылкой в описании.
